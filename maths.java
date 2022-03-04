@@ -6,79 +6,79 @@ import java.util.Scanner;
 
 public class maths {
 
-    public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) {
+    public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) throws IOException, InterruptedException {
         System.out.println("q");
     }
 
-    public static void Circles(Scanner s) {
+    public static void Circles(Scanner s) throws IOException, InterruptedException {
         System.out.println("g");
 
     }
 
-    public static void Compound_Interest(Scanner s) {
+    public static void Compound_Interest(Scanner s) throws IOException, InterruptedException {
         System.out.println("b");
     }
 
-    public static void Distance_Formula(Scanner s) {
+    public static void Distance_Formula(Scanner s) throws IOException, InterruptedException {
         System.out.println("k");
 
     }
 
-    public static void Equation_of_a_Line(Scanner s) {
+    public static void Equation_of_a_Line(Scanner s) throws IOException, InterruptedException {
         System.out.println("p");
 
     }
 
-    public static void Linear_Equations(Scanner s) {
+    public static void Linear_Equations(Scanner s) throws IOException, InterruptedException {
         System.out.println("c");
 
     }
 
-    public static void Logarithms(Scanner s) {
+    public static void Logarithms(Scanner s) throws IOException, InterruptedException {
         System.out.println("d");
 
     }
 
-    public static void Mean__Median_and_Mode(Scanner s) {
+    public static void Mean__Median_and_Mode(Scanner s) throws IOException, InterruptedException {
         System.out.println("h");
 
     }
 
-    public static void Probability(Scanner s) {
+    public static void Probability(Scanner s) throws IOException, InterruptedException {
         System.out.println("s");
 
     }
 
-    public static void Pythagoras_Theoram(Scanner s) {
-        System.out.println("f");
+    public static void Pythagoras_Theoram(Scanner s) throws IOException, InterruptedException {
+        helpers.clearScreen();
 
     }
 
-    public static void Quadratic_Equations(Scanner s) {
+    public static void Quadratic_Equations(Scanner s) throws IOException, InterruptedException {
         System.out.println("r");
 
     }
 
-    public static void Rational_and_Irrational_Numbers(Scanner s) {
+    public static void Rational_and_Irrational_Numbers(Scanner s) throws IOException, InterruptedException {
         System.out.println("a");
     }
 
-    public static void Reflection(Scanner s) {
+    public static void Reflection(Scanner s) throws IOException, InterruptedException {
         System.out.println("l");
 
     }
 
-    public static void Triangles(Scanner s) {
+    public static void Triangles(Scanner s) throws IOException, InterruptedException {
         System.out.println("e");
 
     }
 
-    public static void Trignometrical_Ratios(Scanner s) {
+    public static void Trignometrical_Ratios(Scanner s) throws IOException, InterruptedException {
         System.out.println("j");
 
     }
 
-    public static void Section_and_Mid_Point_Formula(Scanner s) {
+    public static void Section_and_Mid_Point_Formula(Scanner s) throws IOException, InterruptedException {
         System.out.println("o");
 
     }
