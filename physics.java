@@ -3,67 +3,67 @@ import java.util.*;
 import java.io.IOException;
 
 public class physics {
-    public static void Rational_and_Irrational_Numbers() {
+    public static void Rational_and_Irrational_Numbers(Scanner s) {
 
     }
 
-    public static void Compound_Interest() {
+    public static void Compound_Interest(Scanner s) {
 
     }
 
-    public static void Linear_Equations() {
+    public static void Linear_Equations(Scanner s) {
 
     }
 
-    public static void Logarithms() {
+    public static void Logarithms(Scanner s) {
 
     }
 
-    public static void Triangles() {
+    public static void Triangles(Scanner s) {
 
     }
 
-    public static void Pythagoras_Theoram() {
+    public static void Pythagoras_Theoram(Scanner s) {
 
     }
 
-    public static void Circles() {
+    public static void Circles(Scanner s) {
 
     }
 
-    public static void Mean__Median_and_Mode() {
+    public static void Mean__Median_and_Mode(Scanner s) {
 
     }
 
-    public static void Trignometrical_Ratios() {
+    public static void Trignometrical_Ratios(Scanner s) {
 
     }
 
-    public static void Distance_Formula() {
+    public static void Distance_Formula(Scanner s) {
 
     }
 
-    public static void Reflection() {
+    public static void Reflection(Scanner s) {
 
     }
 
-    public static void Section_and_Mid_Point_Formula() {
+    public static void Section_and_Mid_Point_Formula(Scanner s) {
 
     }
 
-    public static void Equation_of_a_Line() {
+    public static void Equation_of_a_Line(Scanner s) {
 
     }
 
-    public static void Area__Volume__Surface_Area_and_Perimeter() {
+    public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) {
 
     }
 
-    public static void Quadratic_Equations() {
+    public static void Quadratic_Equations(Scanner s) {
 
     }
 
-    public static void Probability() {
+    public static void Probability(Scanner s) {
 
     }
 
