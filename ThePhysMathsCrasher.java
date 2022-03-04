@@ -5,7 +5,7 @@ import java.io.IOException;
 public class ThePhysMathsCrasher {
     public static void main(String[] args) throws IOException, InterruptedException {
         Scanner s = new Scanner(System.in);
-        new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        helpers.clearScreen();
         System.out.println(
                 "88888888888888             8888888b. 888                     888b     d888        888   888              .d8888b.                        888                     \n"
                         +
@@ -51,7 +51,7 @@ public class ThePhysMathsCrasher {
     }
 
     public static void mathematics(Scanner s, boolean unknown) throws IOException, InterruptedException {
-        new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        helpers.clearScreen();
         System.out.println(
                 "##     ##    ###    ######## ##     ## ######## ##     ##    ###    ######## ####  ######   ######  \n"
                         +
@@ -102,7 +102,7 @@ public class ThePhysMathsCrasher {
     }
 
     public static void physics(Scanner s, boolean unknown) throws IOException, InterruptedException {
-        new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        helpers.clearScreen();
         System.out.println(
                 "                                                                                                                         \n"
                         +
