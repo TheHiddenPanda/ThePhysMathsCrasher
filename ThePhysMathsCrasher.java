@@ -39,14 +39,20 @@ public class ThePhysMathsCrasher {
             int subject = s.nextInt();
             if (subject == 1) {
                 mathematics(s, false);
+                System.out.println("\nPlease press any key to restart");
+                s.next();
+                main(args);
             } else if (subject == 2) {
                 physics(s, false);
+                System.out.println("\nPlease press any key to restart");
+                s.next();
+                main(args);
             } else {
-                ThePhysMathsCrasher.main(args);
+                main(args);
             }
         } catch (Exception e) {
             System.out.println(e);
-            ThePhysMathsCrasher.main(args);
+            main(args);
         }
     }
 
