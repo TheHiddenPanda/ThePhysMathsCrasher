@@ -52,9 +52,6 @@ public class maths {
     }
 
     public static void Pythagoras_Theoram(Scanner s) throws Exception, IOException, InterruptedException {
-        helpers.clearScreen();
-        ASCIIArtGenerator artGen = new ASCIIArtGenerator();
-        artGen.printTextArt("PYTHAGORAS THEORAM", 14, ASCIIArtGenerator.ASCIIArtFont.ART_FONT_SERIF, '8');
         System.out.println("Please enter what you want to solve\n" +
                 "[1] Hypotenuse\n" +
                 "[2] Side");
@@ -66,9 +63,10 @@ public class maths {
                 double side1 = s.nextDouble();
                 System.out.println("Please enter the second side");
                 double side2 = s.nextDouble();
-                double hypotenuse=Math.sqrt(Math.pow(side1,2)+Math.pow(side2,2));
-                BigDecimal simplified=new BigDecimal(hypotenuse);
-                System.out.println("The Hypotenuse is: "+hypotenuse+"\nAccurate to 2 decimal places: "+simplified.setScale(2, RoundingMode.HALF_EVEN));
+                double hypotenuse = Math.sqrt(Math.pow(side1, 2) + Math.pow(side2, 2));
+                BigDecimal simplified = new BigDecimal(hypotenuse);
+                System.out.println("The Hypotenuse is: " + hypotenuse + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
             } else if (option == 2) {
 
             } else {
@@ -110,18 +108,30 @@ public class maths {
 
     }
 
-    public static void main(int n, Scanner s) throws IOException, InterruptedException {
+    public static void main(int n, Scanner s) throws Exception, IOException, InterruptedException {
         n = n - 1;
         maths obj = new maths();
         Class<?> classObj = obj.getClass();
         Method[] methods = classObj.getDeclaredMethods();
         String[] methodNames = new String[methods.length];
+        String[] formatMethodNames = new String[methods.length];
         int i = 0;
         for (Method m : methods) {
             methodNames[i] = m.getName();
             i++;
         }
+
+        i = 0;
         Arrays.sort(methodNames);
+        
+        for (String name : methodNames) {
+            if (name.equals("main"))
+                continue;
+            name = String.join(" , ", name.split("__"));
+            name = String.join(" ", name.split("_"));
+            formatMethodNames[i] = name;
+            i++;
+        }
 
         if (n < methods.length && n >= 0) {
             try {
@@ -131,6 +141,11 @@ public class maths {
                     return;
                 }
                 Method m = classObj.getDeclaredMethod(methodNames[n], Scanner.class);
+                helpers.clearScreen();
+                ASCIIArtGenerator artGen = new ASCIIArtGenerator();
+                artGen.printTextArt(formatMethodNames[n].toUpperCase(), 14,
+                        ASCIIArtGenerator.ASCIIArtFont.ART_FONT_SERIF, '8');
+
                 m.invoke(obj, s);
             }
 
