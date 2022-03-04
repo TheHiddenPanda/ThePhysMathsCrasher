@@ -1,6 +1,8 @@
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -49,9 +51,34 @@ public class maths {
 
     }
 
-    public static void Pythagoras_Theoram(Scanner s) throws IOException, InterruptedException {
+    public static void Pythagoras_Theoram(Scanner s) throws Exception, IOException, InterruptedException {
         helpers.clearScreen();
+        ASCIIArtGenerator artGen = new ASCIIArtGenerator();
+        artGen.printTextArt("PYTHAGORAS THEORAM", 14, ASCIIArtGenerator.ASCIIArtFont.ART_FONT_SERIF, '8');
+        System.out.println("Please enter what you want to solve\n" +
+                "[1] Hypotenuse\n" +
+                "[2] Side");
 
+        try {
+            int option = s.nextInt();
+            if (option == 1) {
+                System.out.println("Please enter the first side");
+                double side1 = s.nextDouble();
+                System.out.println("Please enter the second side");
+                double side2 = s.nextDouble();
+                double hypotenuse=Math.sqrt(Math.pow(side1,2)+Math.pow(side2,2));
+                BigDecimal simplified=new BigDecimal(hypotenuse);
+                System.out.println("The Hypotenuse is: "+hypotenuse+"\nAccurate to 2 decimal places: "+simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (option == 2) {
+
+            } else {
+                Pythagoras_Theoram(s);
+            }
+        } catch (Exception e) {
+            s.nextLine();
+            System.out.println(e);
+            Pythagoras_Theoram(s);
+        }
     }
 
     public static void Quadratic_Equations(Scanner s) throws IOException, InterruptedException {
@@ -103,7 +130,7 @@ public class maths {
                     ThePhysMathsCrasher.mathematics(s, true);
                     return;
                 }
-                Method m = classObj.getDeclaredMethod(methodNames[n]);
+                Method m = classObj.getDeclaredMethod(methodNames[n], Scanner.class);
                 m.invoke(obj, s);
             }
 
