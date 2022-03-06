@@ -191,6 +191,14 @@ public class maths {
                 System.out.println("The Hypotenuse is: " + hypotenuse + "\nAccurate to 2 decimal places: "
                         + simplified.setScale(2, RoundingMode.HALF_EVEN));
             } else if (option == 2) {
+                System.out.println("Please enter the hypotenuse");
+                double hypotenuse = s.nextDouble();
+                System.out.println("Please enter the other side");
+                double side2 = s.nextDouble();
+                double otherside = Math.sqrt(Math.pow(hypotenuse, 2) - Math.pow(side2, 2));
+                BigDecimal simplified = new BigDecimal(otherside);
+                System.out.println("The Hypotenuse is: " + otherside + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
 
             } else
                 Pythagoras_Theoram(s);
