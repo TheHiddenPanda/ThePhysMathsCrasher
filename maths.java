@@ -22,95 +22,116 @@ public class maths {
         System.out.println("[9] Area of Parallelogram");
         System.out.println("[10] Area of Trapezium");
         System.out.println("[11] Area of Ellipse");
-        int m=s.nextInt();
-        if(m==1){
-            System.out.println("Enter The Measure Of The Side");
-            double sqside=s.nextDouble();
-            double sqarea=Math.pow(sqside,2.0);
-            System.out.println("The Measure Of Area:"+sqarea);
-        }
-        else if(m==2){
-            System.out.println("Enter The Measure Of The Length");
-            double recL=s.nextDouble();
-            System.out.println("Enter The Measure Of The Breadth/Width");
-            double recB=s.nextDouble();
-            double recArea=recL*recB;
-            System.out.println("The Measure Of The Area:"+recArea);
-        }
-        else if(m==3){
-            System.out.println("Enter The Radius");
-            double cRad=s.nextDouble();
-            double pi=3.14;
-            double cArea=pi*cRad*cRad;
-            System.out.println("The Measure Of Area:"+cArea);
-        }
-        else if(m==4){
-            System.out.println("Enter The Measure Of The Side");
-            double eqTS=s.nextDouble();
-            double eqAr=(Math.sqrt(3.0))/4*Math.pow(eqTS,2.0);
-            System.out.println("The Measure Of Area:"+eqAr);
-        }
-        else if(m==5){
-            System.out.println("Enter The Measure Of Equal Side");
-            double eqS=s.nextDouble();
-            System.out.println("Enter The Measure Of Base");
-            double tb=s.nextDouble();
-            double iscAr=1/2*tb*(Math.sqrt(Math.pow(eqS,2.0))-Math.pow(tb,2.0)/4);
-            System.out.println("The Measure Of Area:"+iscAr);
-        }
-        else if(m==6){
-            System.out.println("Enter The Measure Of 1st Side:");
-            double a=s.nextDouble();
-            System.out.println("Enter The Measure Of 2nd Side");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of 3rd Side");
-            double c=s.nextDouble();
-            double sp=(a+b+c)/2;
-            double scAr=Math.sqrt(sp*(sp-a)*sp*(sp-b)*sp*(sp-c));
-            System.out.println("The Measure Of Area:"+scAr);
-        }
-        else if(m==7){
-            System.out.println("Enter The Measure Of Base:");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of Height");
-            double h=s.nextDouble();
-            double arrrea=1/2*b*h;
-            System.out.println("The Measure Of Area:"+arrrea);
-        }
-        else if(m==8){
-            System.out.println("Enter The Measure Of 1st Diagonal");
-            double d1=s.nextDouble();
-            System.out.println("Enter The Measure Of 2nd Diagonal");
-            double d2=s.nextDouble();
-            double area=(d1*d2)/2;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else if(m==9){
-            System.out.println("Enter The Measure Of Base:");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of Height:");
-            double h=s.nextDouble();
-            double area=b*h;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else if(m==10){
-            System.out.println("Enter 1st Side");
-            double a=s.nextDouble();
-            System.out.println("Enter 2nd Side");
-            double b=s.nextDouble();
-            System.out.println("Enter The Height");
-            double h=s.nextDouble();
-            double area=1/2*(a+b)*h;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else{
-            System.out.println("Enter The Distance Of x-axis");
-            double x=s.nextDouble();
-            System.out.println("Enter The Distance Of y-axis");
-            double y=s.nextDouble();
-            double pi=3.14;
-            double area=pi*x*y;
-            System.out.println("The Measure Of Area:"+area);
+        try {
+            int m = s.nextInt();
+            if (m == 1) {
+                System.out.println("Enter The Measure Of The Side");
+                double sqside = s.nextDouble();
+                double sqarea = Math.pow(sqside, 2.0);
+                BigDecimal simplified = new BigDecimal(sqarea);
+                System.out.println("The Measure Of Area:" + sqarea + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 2) {
+                System.out.println("Enter The Measure Of The Length");
+                double recL = s.nextDouble();
+                System.out.println("Enter The Measure Of The Breadth/Width");
+                double recB = s.nextDouble();
+                double recArea = recL * recB;
+                BigDecimal simplified = new BigDecimal(recArea);
+                System.out.println("The Measure Of The Area:" + recArea + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 3) {
+                System.out.println("Enter The Radius");
+                double cRad = s.nextDouble();
+                double pi = 3.14;
+                double cArea = pi * cRad * cRad;
+                BigDecimal simplified = new BigDecimal(cArea);
+                System.out.println("The Measure Of Area:" + cArea + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 4) {
+                System.out.println("Enter The Measure Of The Side");
+                double eqTS = s.nextDouble();
+                double eqAr = (Math.sqrt(3.0)) / 4 * Math.pow(eqTS, 2.0);
+                BigDecimal simplified = new BigDecimal(eqAr);
+                System.out.println("The Measure Of Area:" + eqAr + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 5) {
+                System.out.println("Enter The Measure Of Equal Side");
+                double eqS = s.nextDouble();
+                System.out.println("Enter The Measure Of Base");
+                double tb = s.nextDouble();
+                double iscAr = 1 / 2 * tb * (Math.sqrt(Math.pow(eqS, 2.0)) - Math.pow(tb, 2.0) / 4);
+                BigDecimal simplified = new BigDecimal(iscAr);
+                System.out.println("The Measure Of Area:" + iscAr + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 6) {
+                System.out.println("Enter The Measure Of 1st Side:");
+                double a = s.nextDouble();
+                System.out.println("Enter The Measure Of 2nd Side");
+                double b = s.nextDouble();
+                System.out.println("Enter The Measure Of 3rd Side");
+                double c = s.nextDouble();
+                double sp = (a + b + c) / 2;
+                double scAr = Math.sqrt(sp * (sp - a) * sp * (sp - b) * sp * (sp - c));
+                BigDecimal simplified = new BigDecimal(scAr);
+                System.out.println("The Measure Of Area:" + scAr + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 7) {
+                System.out.println("Enter The Measure Of Base:");
+                double b = s.nextDouble();
+                System.out.println("Enter The Measure Of Height");
+                double h = s.nextDouble();
+                double arrrea = 1 / 2 * b * h;
+                BigDecimal simplified = new BigDecimal(arrrea);
+                System.out.println("The Measure Of Area:" + arrrea + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 8) {
+                System.out.println("Enter The Measure Of 1st Diagonal");
+                double d1 = s.nextDouble();
+                System.out.println("Enter The Measure Of 2nd Diagonal");
+                double d2 = s.nextDouble();
+                double area = (d1 * d2) / 2;
+                BigDecimal simplified = new BigDecimal(area);
+                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 9) {
+                System.out.println("Enter The Measure Of Base:");
+                double b = s.nextDouble();
+                System.out.println("Enter The Measure Of Height:");
+                double h = s.nextDouble();
+                double area = b * h;
+                BigDecimal simplified = new BigDecimal(area);
+                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 10) {
+                System.out.println("Enter 1st Side");
+                double a = s.nextDouble();
+                System.out.println("Enter 2nd Side");
+                double b = s.nextDouble();
+                System.out.println("Enter The Height");
+                double h = s.nextDouble();
+                double area = 1 / 2 * (a + b) * h;
+                BigDecimal simplified = new BigDecimal(area);
+                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else if (m == 11) {
+                System.out.println("Enter The Distance Of x-axis");
+                double x = s.nextDouble();
+                System.out.println("Enter The Distance Of y-axis");
+                double y = s.nextDouble();
+                double pi = 3.14;
+                double area = pi * x * y;
+                BigDecimal simplified = new BigDecimal(area);
+                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
+            } else {
+                Area__Volume__Surface_Area_and_Perimeter(s);
+            }
+
+        } catch (Exception e) {
+            s.nextLine();
+            System.out.println(e);
+            Area__Volume__Surface_Area_and_Perimeter(s);
         }
     }
 
@@ -171,9 +192,9 @@ public class maths {
                         + simplified.setScale(2, RoundingMode.HALF_EVEN));
             } else if (option == 2) {
 
-            } else {
+            } else
                 Pythagoras_Theoram(s);
-            }
+
         } catch (Exception e) {
             s.nextLine();
             System.out.println(e);
@@ -225,7 +246,7 @@ public class maths {
 
         i = 0;
         Arrays.sort(methodNames);
-        
+
         for (String name : methodNames) {
             if (name.equals("main"))
                 continue;
