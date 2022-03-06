@@ -6,10 +6,112 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Scanner;
 
+import javax.swing.text.Caret;
+
 public class maths {
 
     public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) throws IOException, InterruptedException {
-        System.out.println("q");
+        System.out.println("[1] Area of Square");
+        System.out.println("[2] Area of Rectangle");
+        System.out.println("[3] Area of Circle");
+        System.out.println("[4] Area of Equilateral Triangle");
+        System.out.println("[5] Area of Isosceles Triangle");
+        System.out.println("[6] Area of Scalene Traingle");
+        System.out.println("[7] Area of Right Angled Triangle");
+        System.out.println("[8] Area of Rhombus");
+        System.out.println("[9] Area of Parallelogram");
+        System.out.println("[10] Area of Trapezium");
+        System.out.println("[11] Area of Ellipse");
+        int m=s.nextInt();
+        if(m==1){
+            System.out.println("Enter The Measure Of The Side");
+            double sqside=s.nextDouble();
+            double sqarea=Math.pow(sqside,2.0);
+            System.out.println("The Measure Of Area:"+sqarea);
+        }
+        else if(m==2){
+            System.out.println("Enter The Measure Of The Length");
+            double recL=s.nextDouble();
+            System.out.println("Enter The Measure Of The Breadth/Width");
+            double recB=s.nextDouble();
+            double recArea=recL*recB;
+            System.out.println("The Measure Of The Area:"+recArea);
+        }
+        else if(m==3){
+            System.out.println("Enter The Radius");
+            double cRad=s.nextDouble();
+            double pi=3.14;
+            double cArea=pi*cRad*cRad;
+            System.out.println("The Measure Of Area:"+cArea);
+        }
+        else if(m==4){
+            System.out.println("Enter The Measure Of The Side");
+            double eqTS=s.nextDouble();
+            double eqAr=(Math.sqrt(3.0))/4*Math.pow(eqTS,2.0);
+            System.out.println("The Measure Of Area:"+eqAr);
+        }
+        else if(m==5){
+            System.out.println("Enter The Measure Of Equal Side");
+            double eqS=s.nextDouble();
+            System.out.println("Enter The Measure Of Base");
+            double tb=s.nextDouble();
+            double iscAr=1/2*tb*(Math.sqrt(Math.pow(eqS,2.0))-Math.pow(tb,2.0)/4);
+            System.out.println("The Measure Of Area:"+iscAr);
+        }
+        else if(m==6){
+            System.out.println("Enter The Measure Of 1st Side:");
+            double a=s.nextDouble();
+            System.out.println("Enter The Measure Of 2nd Side");
+            double b=s.nextDouble();
+            System.out.println("Enter The Measure Of 3rd Side");
+            double c=s.nextDouble();
+            double sp=(a+b+c)/2;
+            double scAr=Math.sqrt(sp*(sp-a)*sp*(sp-b)*sp*(sp-c));
+            System.out.println("The Measure Of Area:"+scAr);
+        }
+        else if(m==7){
+            System.out.println("Enter The Measure Of Base:");
+            double b=s.nextDouble();
+            System.out.println("Enter The Measure Of Height");
+            double h=s.nextDouble();
+            double arrrea=1/2*b*h;
+            System.out.println("The Measure Of Area:"+arrrea);
+        }
+        else if(m==8){
+            System.out.println("Enter The Measure Of 1st Diagonal");
+            double d1=s.nextDouble();
+            System.out.println("Enter The Measure Of 2nd Diagonal");
+            double d2=s.nextDouble();
+            double area=(d1*d2)/2;
+            System.out.println("The Measure Of Area:"+area);
+        }
+        else if(m==9){
+            System.out.println("Enter The Measure Of Base:");
+            double b=s.nextDouble();
+            System.out.println("Enter The Measure Of Height:");
+            double h=s.nextDouble();
+            double area=b*h;
+            System.out.println("The Measure Of Area:"+area);
+        }
+        else if(m==10){
+            System.out.println("Enter 1st Side");
+            double a=s.nextDouble();
+            System.out.println("Enter 2nd Side");
+            double b=s.nextDouble();
+            System.out.println("Enter The Height");
+            double h=s.nextDouble();
+            double area=1/2*(a+b)*h;
+            System.out.println("The Measure Of Area:"+area);
+        }
+        else{
+            System.out.println("Enter The Distance Of x-axis");
+            double x=s.nextDouble();
+            System.out.println("Enter The Distance Of y-axis");
+            double y=s.nextDouble();
+            double pi=3.14;
+            double area=pi*x*y;
+            System.out.println("The Measure Of Area:"+area);
+        }
     }
 
     public static void Circles(Scanner s) throws IOException, InterruptedException {
