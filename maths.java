@@ -275,7 +275,7 @@ public class maths {
                 helpers.clearScreen();
                 ASCIIArtGenerator artGen = new ASCIIArtGenerator();
                 artGen.printTextArt(formatMethodNames[n].toUpperCase(), 14,
-                        ASCIIArtGenerator.ASCIIArtFont.ART_FONT_SERIF, '8');
+                        "Serif", '8');
 
                 m.invoke(obj, s);
             }

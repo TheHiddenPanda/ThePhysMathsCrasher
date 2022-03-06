@@ -46,13 +46,12 @@ public class ASCIIArtGenerator {
      * @param c - Specify the character for printing the ascii art
      * @throws Exception
      */
-    public void printTextArt(String artText, int textHeight, ASCIIArtFont fontType, char c) throws Exception {
-        String fontName = fontType.getValue();
-        int imageWidth = findImageWidth(textHeight, artText, fontName);
+    public void printTextArt(String artText, int textHeight, String fontType, char c) throws Exception {
+        int imageWidth = findImageWidth(textHeight, artText, fontType);
  
         BufferedImage image = new BufferedImage(imageWidth, textHeight, BufferedImage.TYPE_INT_RGB);
         Graphics g = image.getGraphics();
-        Font font = new Font(fontName, Font.BOLD, textHeight);
+        Font font = new Font(fontType, Font.BOLD, textHeight);
         g.setFont(font);
  
         Graphics2D graphics = (Graphics2D) g;
@@ -76,7 +75,7 @@ public class ASCIIArtGenerator {
      * @throws Exception
      */
     void printTextArt(String artText, int textHeight) throws Exception {
-        printTextArt(artText, textHeight, ASCIIArtFont.ART_FONT_DIALOG, DEFAULT_ART_SYMBOL);
+        printTextArt(artText, textHeight, "Serif", DEFAULT_ART_SYMBOL);
     }
  
     /**
