@@ -6,6 +6,7 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Scanner;
 
+import javax.sound.sampled.SourceDataLine;
 import javax.swing.text.Caret;
 
 public class maths {
@@ -230,9 +231,194 @@ public class maths {
     }
 
     public static void Trignometrical_Ratios(Scanner s) throws IOException, InterruptedException {
-        System.out.println("j");
-
+        System.out.println("[1]Sine");
+        System.out.println("[2]Cosine");
+        System.out.println("[3]Tangent");
+        System.out.println("[4]Cotangent");
+        System.out.println("[5]Secant");
+        System.out.println("[6]Cosecant");
+        int x=s.nextInt();
+        try {if(x==1){
+            System.out.println("[1]Sine from the Sides of the triangle");
+            System.out.println("[2]Sine from an angle");
+            int y=s.nextInt();
+            try {
+                if(y==1){
+            System.out.println("Enter The Perpendicular");
+            int P=s.nextInt();
+            System.out.println("Enter The Hypotenuse");
+            int H=s.nextInt();
+            int sin=P/H;
+            System.out.println("Sine of the Triangle:"+sin);
+        }
+        else if(y==2){
+            System.out.println("Enter The Angle Theta");
+            double theta=s.nextInt();
+            double sine=Math.sin(Math.toRadians(theta));
+            System.out.println("Sine Theta:"+sine);
+        }
+        else{
+        Trignometrical_Ratios(s);
+        }
     }
+    catch(Exception e){
+            s.nextLine();
+        System.out.println(e);
+        Trignometrical_Ratios(s);
+    }
+}
+    else if(x==1){
+        System.out.println("[1]Cosine from the Sides of the triangle");
+        System.out.println("[2]Cosine from an angle");
+        int a=s.nextInt();
+        try {
+            if(a==1){
+        System.out.println("Enter The Base");
+        int B=s.nextInt();
+        System.out.println("Enter The Hypotenuse");
+        int H=s.nextInt();
+        int cosine=B/H;
+        System.out.println("Cosine of the Triangle:"+cosine);
+    }
+    else if(a==2){
+        System.out.println("Enter The Angle Theta");
+        double theta=s.nextInt();
+        double cos=Math.cos(Math.toRadians(theta));
+        System.out.println("Cosine Theta:"+cos);
+    }
+    else{
+    Trignometrical_Ratios(s);
+    }
+}
+catch(Exception e){
+        s.nextLine();
+    System.out.println(e);
+    Trignometrical_Ratios(s);
+}
+}   else if(x==1){
+    System.out.println("[1]Tangent from the Sides of the triangle");
+    System.out.println("[2]Tangent from an angle");
+    int b=s.nextInt();
+    try {
+        if(b==1){
+    System.out.println("Enter The Perpendicular");
+    int P=s.nextInt();
+    System.out.println("Enter The Base");
+    int B=s.nextInt();
+    int tangent=P/B;
+    System.out.println("Tangent of the Triangle:"+tangent);
+}
+else if(b==2){
+    System.out.println("Enter The Angle Theta");
+    double theta=s.nextInt();
+    double tan=Math.tan(Math.toRadians(theta));
+    System.out.println("Tangent Theta:"+tan);
+}
+else{
+Trignometrical_Ratios(s);
+}
+}
+catch(Exception e){
+    s.nextLine();
+System.out.println(e);
+Trignometrical_Ratios(s);
+}
+}
+else if(x==1){
+    System.out.println("[1]Cotangent from the Sides of the triangle");
+    System.out.println("[2]Cotangent from an angle");
+    int c=s.nextInt();
+    try {
+        if(c==1){
+    System.out.println("Enter The Perpendicular");
+    int P=s.nextInt();
+    System.out.println("Enter The Base");
+    int B=s.nextInt();
+    int cotangent=B/P;
+    System.out.println("Cotangent of the Triangle:"+cotangent);
+}
+else if(c==2){
+    System.out.println("Enter The Angle Theta");
+    double theta=s.nextInt();
+    double cot=Math.cos(Math.toRadians(theta))/Math.sin(Math.toRadians(theta));
+    System.out.println("Cotangent Theta:"+cot);
+}
+else{
+Trignometrical_Ratios(s);
+}
+}
+catch(Exception e){
+    s.nextLine();
+System.out.println(e);
+Trignometrical_Ratios(s);
+}
+}
+else if(x==1){
+    System.out.println("[1]Secant from the Sides of the triangle");
+    System.out.println("[2]Secant from an angle");
+    int d=s.nextInt();
+    try {
+        if(d==1){
+    System.out.println("Enter The Hypotenuse");
+    int H=s.nextInt();
+    System.out.println("Enter The Base");
+    int B=s.nextInt();
+    int secant=H/B;
+    System.out.println("Secant of the Triangle:"+secant);
+}
+else if(d==2){
+    System.out.println("Enter The Angle Theta");
+    double theta=s.nextInt();
+    double sec=1/Math.cos(Math.toRadians(theta));
+    System.out.println("Secant Theta:"+sec);
+}
+else{
+Trignometrical_Ratios(s);
+}
+}
+catch(Exception e){
+    s.nextLine();
+System.out.println(e);
+Trignometrical_Ratios(s);
+}
+}
+else if(x==1){
+    System.out.println("[1]Cosecant from the Sides of the triangle");
+    System.out.println("[2]Cosecant from an angle");
+    int c=s.nextInt();
+    try {
+        if(c==1){
+    System.out.println("Enter The Perpendicular");
+    int P=s.nextInt();
+    System.out.println("Enter The Hypotenuse");
+    int H=s.nextInt();
+    int cosecant=H/P;
+    System.out.println("Cosecant of the Triangle:"+cosecant);
+}
+else if(c==2){
+    System.out.println("Enter The Angle Theta");
+    double theta=s.nextInt();
+    double cosec=1/Math.sin(Math.toRadians(theta));
+    System.out.println("Cotangent Theta:"+cosec);
+}
+else{
+Trignometrical_Ratios(s);
+}
+}
+catch(Exception e){
+    s.nextLine();
+System.out.println(e);
+Trignometrical_Ratios(s);
+}
+}
+        }
+        catch(Exception e){
+            s.nextLine();
+        System.out.println(e);
+        Trignometrical_Ratios(s);
+        }
+    }  
+    
 
     public static void Section_and_Mid_Point_Formula(Scanner s) throws IOException, InterruptedException {
         System.out.println("o");
