@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.InputMismatchException;
 
 public class helpers {
 public static String getString(char c, int n) {
@@ -7,6 +8,14 @@ public static String getString(char c, int n) {
 
 public static void clearScreen() throws InterruptedException, IOException{
     new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+}
+
+public static void hypotenuseBigger(double hypotenuse, double perpendicular) throws Exception {
+    if(hypotenuse<perpendicular)
+    {
+         System.out.println("Hypotenuse cannot be shorter than the sides");
+         throw new Exception("Hypotenuse cannot be shorter than the sides");
+    }
 }
 
 private helpers(){
