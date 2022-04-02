@@ -6,10 +6,9 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Scanner;
 
-import javax.sound.sampled.SourceDataLine;
-import javax.swing.text.Caret;
-
 public class maths {
+
+    static final double RADIAN_IN_DEGREES = 180 / Math.PI;
 
     public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) throws IOException, InterruptedException {
         System.out.println("[1] Area of Square");
@@ -23,112 +22,123 @@ public class maths {
         System.out.println("[9] Area of Parallelogram");
         System.out.println("[10] Area of Trapezium");
         System.out.println("[11] Area of Ellipse");
+        BigDecimal simplified;
+        double b, h, area;
         try {
             int m = s.nextInt();
-            if (m == 1) {
-                System.out.println("Enter The Measure Of The Side");
-                double sqside = s.nextDouble();
-                double sqarea = Math.pow(sqside, 2.0);
-                BigDecimal simplified = new BigDecimal(sqarea);
-                System.out.println("The Measure Of Area:" + sqarea + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 2) {
-                System.out.println("Enter The Measure Of The Length");
-                double recL = s.nextDouble();
-                System.out.println("Enter The Measure Of The Breadth/Width");
-                double recB = s.nextDouble();
-                double recArea = recL * recB;
-                BigDecimal simplified = new BigDecimal(recArea);
-                System.out.println("The Measure Of The Area:" + recArea + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 3) {
-                System.out.println("Enter The Radius");
-                double cRad = s.nextDouble();
-                double pi = 3.14;
-                double cArea = pi * cRad * cRad;
-                BigDecimal simplified = new BigDecimal(cArea);
-                System.out.println("The Measure Of Area:" + cArea + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 4) {
-                System.out.println("Enter The Measure Of The Side");
-                double eqTS = s.nextDouble();
-                double eqAr = (Math.sqrt(3.0)) / 4 * Math.pow(eqTS, 2.0);
-                BigDecimal simplified = new BigDecimal(eqAr);
-                System.out.println("The Measure Of Area:" + eqAr + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 5) {
-                System.out.println("Enter The Measure Of Equal Side");
-                double eqS = s.nextDouble();
-                System.out.println("Enter The Measure Of Base");
-                double tb = s.nextDouble();
-                double iscAr = 1 / 2 * tb * (Math.sqrt(Math.pow(eqS, 2.0)) - Math.pow(tb, 2.0) / 4);
-                BigDecimal simplified = new BigDecimal(iscAr);
-                System.out.println("The Measure Of Area:" + iscAr + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 6) {
-                System.out.println("Enter The Measure Of 1st Side:");
-                double a = s.nextDouble();
-                System.out.println("Enter The Measure Of 2nd Side");
-                double b = s.nextDouble();
-                System.out.println("Enter The Measure Of 3rd Side");
-                double c = s.nextDouble();
-                double sp = (a + b + c) / 2;
-                double scAr = Math.sqrt(sp * (sp - a) * sp * (sp - b) * sp * (sp - c));
-                BigDecimal simplified = new BigDecimal(scAr);
-                System.out.println("The Measure Of Area:" + scAr + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 7) {
-                System.out.println("Enter The Measure Of Base:");
-                double b = s.nextDouble();
-                System.out.println("Enter The Measure Of Height");
-                double h = s.nextDouble();
-                double arrrea = 1 / 2 * b * h;
-                BigDecimal simplified = new BigDecimal(arrrea);
-                System.out.println("The Measure Of Area:" + arrrea + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 8) {
-                System.out.println("Enter The Measure Of 1st Diagonal");
-                double d1 = s.nextDouble();
-                System.out.println("Enter The Measure Of 2nd Diagonal");
-                double d2 = s.nextDouble();
-                double area = (d1 * d2) / 2;
-                BigDecimal simplified = new BigDecimal(area);
-                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 9) {
-                System.out.println("Enter The Measure Of Base:");
-                double b = s.nextDouble();
-                System.out.println("Enter The Measure Of Height:");
-                double h = s.nextDouble();
-                double area = b * h;
-                BigDecimal simplified = new BigDecimal(area);
-                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 10) {
-                System.out.println("Enter 1st Side");
-                double a = s.nextDouble();
-                System.out.println("Enter 2nd Side");
-                double b = s.nextDouble();
-                System.out.println("Enter The Height");
-                double h = s.nextDouble();
-                double area = 1 / 2 * (a + b) * h;
-                BigDecimal simplified = new BigDecimal(area);
-                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (m == 11) {
-                System.out.println("Enter The Distance Of x-axis");
-                double x = s.nextDouble();
-                System.out.println("Enter The Distance Of y-axis");
-                double y = s.nextDouble();
-                double pi = 3.14;
-                double area = pi * x * y;
-                BigDecimal simplified = new BigDecimal(area);
-                System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else {
-                Area__Volume__Surface_Area_and_Perimeter(s);
+            switch (m) {
+                case 1:
+                    System.out.println("Enter The Measure Of The Side");
+                    double sqside = s.nextDouble();
+                    double sqarea = Math.pow(sqside, 2.0);
+                    simplified = BigDecimal.valueOf(sqarea);
+                    System.out.println("The Measure Of Area:" + sqarea + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 2:
+                    System.out.println("Enter The Measure Of The Length");
+                    double recL = s.nextDouble();
+                    System.out.println("Enter The Measure Of The Breadth/Width");
+                    double recB = s.nextDouble();
+                    double recArea = recL * recB;
+                    simplified = BigDecimal.valueOf(recArea);
+                    System.out.println("The Measure Of The Area:" + recArea + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 3:
+                    System.out.println("Enter The Radius");
+                    double cRad = s.nextDouble();
+                    double cArea = Math.PI * cRad * cRad;
+                    simplified = BigDecimal.valueOf(cArea);
+                    System.out.println("The Measure Of Area:" + cArea + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 4:
+                    System.out.println("Enter The Measure Of The Side");
+                    double eqTS = s.nextDouble();
+                    double eqAr = (Math.sqrt(3.0)) / 4 * Math.pow(eqTS, 2.0);
+                    simplified = BigDecimal.valueOf(eqAr);
+                    System.out.println("The Measure Of Area:" + eqAr + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 5:
+                    System.out.println("Enter The Measure Of Equal Side");
+                    double eqS = s.nextDouble();
+                    System.out.println("Enter The Measure Of Base");
+                    double tb = s.nextDouble();
+                    double iscAr = 1 / 2 * tb * (Math.sqrt(Math.pow(eqS, 2.0)) - Math.pow(tb, 2.0) / 4);
+                    simplified = BigDecimal.valueOf(iscAr);
+                    System.out.println("The Measure Of Area:" + iscAr + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 6:
+                    System.out.println("Enter The Measure Of 1st Side:");
+                    double side1 = s.nextDouble();
+                    System.out.println("Enter The Measure Of 2nd Side");
+                    double side2 = s.nextDouble();
+                    System.out.println("Enter The Measure Of 3rd Side");
+                    double side3 = s.nextDouble();
+                    double sp = (side1 + side2 + side3) / 2;
+                    double scAr = Math.sqrt(sp * (sp - side1) * sp * (sp - side2) * sp * (sp - side3));
+                    simplified = BigDecimal.valueOf(scAr);
+                    System.out.println("The Measure Of Area:" + scAr + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 7:
+                    System.out.println("Enter The Measure Of Base:");
+                    b = s.nextDouble();
+                    System.out.println("Enter The Measure Of Height");
+                    h = s.nextDouble();
+                    double arrrea = 1 / 2 * b * h;
+                    simplified = BigDecimal.valueOf(arrrea);
+                    System.out.println("The Measure Of Area:" + arrrea + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 8:
+                    System.out.println("Enter The Measure Of 1st Diagonal");
+                    double d1 = s.nextDouble();
+                    System.out.println("Enter The Measure Of 2nd Diagonal");
+                    double d2 = s.nextDouble();
+                    area = (d1 * d2) / 2;
+                    simplified = BigDecimal.valueOf(area);
+                    System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 9:
+                    System.out.println("Enter The Measure Of Base:");
+                    b = s.nextDouble();
+                    System.out.println("Enter The Measure Of Height:");
+                    h = s.nextDouble();
+                    area = b * h;
+                    simplified = BigDecimal.valueOf(area);
+                    System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 10:
+                    System.out.println("Enter 1st Side");
+                    double a = s.nextDouble();
+                    System.out.println("Enter 2nd Side");
+                    b = s.nextDouble();
+                    System.out.println("Enter The Height");
+                    h = s.nextDouble();
+                    area = 1 / 2 * (a + b) * h;
+                    simplified = BigDecimal.valueOf(area);
+                    System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                case 11:
+                    System.out.println("Enter The Distance Of x-axis");
+                    double x = s.nextDouble();
+                    System.out.println("Enter The Distance Of y-axis");
+                    double y = s.nextDouble();
+                    area = Math.PI * x * y;
+                    simplified = BigDecimal.valueOf(area);
+                    System.out.println("The Measure Of Area:" + area + "\nAccurate to 2 decimal places: "
+                            + simplified.setScale(2, RoundingMode.HALF_EVEN));
+                    break;
+                default:
+                    Area__Volume__Surface_Area_and_Perimeter(s);
             }
-
         } catch (Exception e) {
             s.nextLine();
             System.out.println(e);
@@ -188,7 +198,7 @@ public class maths {
                 System.out.println("Please enter the second side");
                 double side2 = s.nextDouble();
                 double hypotenuse = Math.sqrt(Math.pow(side1, 2) + Math.pow(side2, 2));
-                BigDecimal simplified = new BigDecimal(hypotenuse);
+                BigDecimal simplified = BigDecimal.valueOf(hypotenuse);
                 System.out.println("The Hypotenuse is: " + hypotenuse + "\nAccurate to 2 decimal places: "
                         + simplified.setScale(2, RoundingMode.HALF_EVEN));
             } else if (option == 2) {
@@ -197,7 +207,7 @@ public class maths {
                 System.out.println("Please enter the other side");
                 double side2 = s.nextDouble();
                 double otherside = Math.sqrt(Math.pow(hypotenuse, 2) - Math.pow(side2, 2));
-                BigDecimal simplified = new BigDecimal(otherside);
+                BigDecimal simplified = BigDecimal.valueOf(otherside);
                 System.out.println("The other side is: " + otherside + "\nAccurate to 2 decimal places: "
                         + simplified.setScale(2, RoundingMode.HALF_EVEN));
 
@@ -231,194 +241,79 @@ public class maths {
     }
 
     public static void Trignometrical_Ratios(Scanner s) throws IOException, InterruptedException {
-        System.out.println("[1]Sine");
-        System.out.println("[2]Cosine");
-        System.out.println("[3]Tangent");
-        System.out.println("[4]Cotangent");
-        System.out.println("[5]Secant");
-        System.out.println("[6]Cosecant");
-        int x=s.nextInt();
-        try {if(x==1){
-            System.out.println("[1]Sine from the Sides of the triangle");
-            System.out.println("[2]Sine from an angle");
-            int y=s.nextInt();
-            try {
-                if(y==1){
-            System.out.println("Enter The Perpendicular");
-            int P=s.nextInt();
-            System.out.println("Enter The Hypotenuse");
-            int H=s.nextInt();
-            int sin=P/H;
-            System.out.println("Sine of the Triangle:"+sin);
+        String[] types = { "Sine", "Cosine", "Tangent", "Cotangent", "Secant", "Cosecant" };
+        for (int i = 0; i < types.length; i++) {
+            System.out.println("[" + (i + 1) + "]" + types[i]);
         }
-        else if(y==2){
-            System.out.println("Enter The Angle Theta");
-            double theta=s.nextInt();
-            double sine=Math.sin(Math.toRadians(theta));
-            System.out.println("Sine Theta:"+sine);
-        }
-        else{
-        Trignometrical_Ratios(s);
-        }
-    }
-    catch(Exception e){
-            s.nextLine();
-        System.out.println(e);
-        Trignometrical_Ratios(s);
-    }
-}
-    else if(x==1){
-        System.out.println("[1]Cosine from the Sides of the triangle");
-        System.out.println("[2]Cosine from an angle");
-        int a=s.nextInt();
+        int x = s.nextInt() - 1;
         try {
-            if(a==1){
-        System.out.println("Enter The Base");
-        int B=s.nextInt();
-        System.out.println("Enter The Hypotenuse");
-        int H=s.nextInt();
-        int cosine=B/H;
-        System.out.println("Cosine of the Triangle:"+cosine);
-    }
-    else if(a==2){
-        System.out.println("Enter The Angle Theta");
-        double theta=s.nextInt();
-        double cos=Math.cos(Math.toRadians(theta));
-        System.out.println("Cosine Theta:"+cos);
-    }
-    else{
-    Trignometrical_Ratios(s);
-    }
-}
-catch(Exception e){
-        s.nextLine();
-    System.out.println(e);
-    Trignometrical_Ratios(s);
-}
-}   else if(x==1){
-    System.out.println("[1]Tangent from the Sides of the triangle");
-    System.out.println("[2]Tangent from an angle");
-    int b=s.nextInt();
-    try {
-        if(b==1){
-    System.out.println("Enter The Perpendicular");
-    int P=s.nextInt();
-    System.out.println("Enter The Base");
-    int B=s.nextInt();
-    int tangent=P/B;
-    System.out.println("Tangent of the Triangle:"+tangent);
-}
-else if(b==2){
-    System.out.println("Enter The Angle Theta");
-    double theta=s.nextInt();
-    double tan=Math.tan(Math.toRadians(theta));
-    System.out.println("Tangent Theta:"+tan);
-}
-else{
-Trignometrical_Ratios(s);
-}
-}
-catch(Exception e){
-    s.nextLine();
-System.out.println(e);
-Trignometrical_Ratios(s);
-}
-}
-else if(x==1){
-    System.out.println("[1]Cotangent from the Sides of the triangle");
-    System.out.println("[2]Cotangent from an angle");
-    int c=s.nextInt();
-    try {
-        if(c==1){
-    System.out.println("Enter The Perpendicular");
-    int P=s.nextInt();
-    System.out.println("Enter The Base");
-    int B=s.nextInt();
-    int cotangent=B/P;
-    System.out.println("Cotangent of the Triangle:"+cotangent);
-}
-else if(c==2){
-    System.out.println("Enter The Angle Theta");
-    double theta=s.nextInt();
-    double cot=Math.cos(Math.toRadians(theta))/Math.sin(Math.toRadians(theta));
-    System.out.println("Cotangent Theta:"+cot);
-}
-else{
-Trignometrical_Ratios(s);
-}
-}
-catch(Exception e){
-    s.nextLine();
-System.out.println(e);
-Trignometrical_Ratios(s);
-}
-}
-else if(x==1){
-    System.out.println("[1]Secant from the Sides of the triangle");
-    System.out.println("[2]Secant from an angle");
-    int d=s.nextInt();
-    try {
-        if(d==1){
-    System.out.println("Enter The Hypotenuse");
-    int H=s.nextInt();
-    System.out.println("Enter The Base");
-    int B=s.nextInt();
-    int secant=H/B;
-    System.out.println("Secant of the Triangle:"+secant);
-}
-else if(d==2){
-    System.out.println("Enter The Angle Theta");
-    double theta=s.nextInt();
-    double sec=1/Math.cos(Math.toRadians(theta));
-    System.out.println("Secant Theta:"+sec);
-}
-else{
-Trignometrical_Ratios(s);
-}
-}
-catch(Exception e){
-    s.nextLine();
-System.out.println(e);
-Trignometrical_Ratios(s);
-}
-}
-else if(x==1){
-    System.out.println("[1]Cosecant from the Sides of the triangle");
-    System.out.println("[2]Cosecant from an angle");
-    int c=s.nextInt();
-    try {
-        if(c==1){
-    System.out.println("Enter The Perpendicular");
-    int P=s.nextInt();
-    System.out.println("Enter The Hypotenuse");
-    int H=s.nextInt();
-    int cosecant=H/P;
-    System.out.println("Cosecant of the Triangle:"+cosecant);
-}
-else if(c==2){
-    System.out.println("Enter The Angle Theta");
-    double theta=s.nextInt();
-    double cosec=1/Math.sin(Math.toRadians(theta));
-    System.out.println("Cotangent Theta:"+cosec);
-}
-else{
-Trignometrical_Ratios(s);
-}
-}
-catch(Exception e){
-    s.nextLine();
-System.out.println(e);
-Trignometrical_Ratios(s);
-}
-}
-        }
-        catch(Exception e){
+            String type = types[x];
+            System.out.println("[1]" + type + " from the Sides of the triangle");
+            System.out.println("[2]" + type + " from an angle");
+            int y = s.nextInt();
+            double side, otherSide = 0, theta = 0, output = 0;
+            if (y == 1) {
+                if (x != 2 && x != 1)
+                    System.out.println("Enter Hypotenuse");
+                else
+                    System.out.println("Enter Perpendicular");
+                side = s.nextDouble();
+                System.out.println("Enter the other side");
+                otherSide = s.nextDouble();
+                if (x != 2 && x != 1)
+                    helpers.hypotenuseBigger(side, otherSide);
+                double angle = 0;
+                if (x == 0 || x == 1)
+                    output = otherSide / side; // Sin/cos, Perpendicular/Base divided by hypotenuse
+                else if (x == 4 || x == 5)
+                    output = side / otherSide; // Cosec/Sec, Hypotenuse divided by base/perpendicular
+                else if (x == 2)
+                    output = side / otherSide; // Tan, Perpendicular divided by base
+                else if (x == 3)
+                    output = otherSide / side; // Cot, Base divided by perpendicular
+
+                if (x == 0 || x == 5)
+                    angle = Math.asin(output) * RADIAN_IN_DEGREES;
+                else if (x == 1 || x == 4)
+                    angle = Math.acos(output) * RADIAN_IN_DEGREES;
+                else if (x == 2 || x == 3)
+                    angle = Math.atan(output) * RADIAN_IN_DEGREES;
+                System.out.println(type + " of the Triangle:" + output);
+                System.out.println("Angle at which the value of " + type + " is that is: " + angle);
+
+            } else if (y == 2) {
+                System.out.println("Enter The Angle Theta");
+                theta = s.nextInt();
+                switch (x) {
+                    case 0:
+                        output = Math.sin(Math.toRadians(theta));
+                        break;
+                    case 1:
+                        output = Math.cos(Math.toRadians(theta));
+                        break;
+                    case 2:
+                        output = Math.tan(Math.toRadians(theta));
+                        break;
+                    case 3:
+                        output = 1 / Math.tan(Math.toRadians(theta));
+                        break;
+                    case 4:
+                        output = 1 / Math.cos(Math.toRadians(theta));
+                        break;
+                    case 5:
+                        output = 1 / Math.sin(Math.toRadians(theta));
+                        break;
+                }
+                System.out.println(type + " theta: " + output);
+            } else {
+                Trignometrical_Ratios(s);
+            }
+        } catch (Exception e) {
             s.nextLine();
-        System.out.println(e);
-        Trignometrical_Ratios(s);
+            System.out.println(e);
+            Trignometrical_Ratios(s);
         }
-    }  
-    
+    }
 
     public static void Section_and_Mid_Point_Formula(Scanner s) throws IOException, InterruptedException {
         System.out.println("o");
