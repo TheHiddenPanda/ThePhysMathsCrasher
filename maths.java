@@ -222,7 +222,31 @@ public class maths {
     }
 
     public static void Quadratic_Equations(Scanner s) throws IOException, InterruptedException {
-        System.out.println("r");
+        System.out.print("Enter the value of a: ");  
+        double a = s.nextDouble();  
+        System.out.print("Enter the value of b: ");  
+        double b = s.nextDouble();  
+        System.out.print("Enter the value of c: ");  
+        double c = s.nextDouble();  
+        double d= b * b - 4.0 * a * c;  
+        if (d> 0.0)   
+        {  
+        double r1 = (-b + Math.pow(d, 0.5)) / (2.0 * a);  
+        double r2 = (-b - Math.pow(d, 0.5)) / (2.0 * a);
+        BigDecimal simplified = BigDecimal.valueOf(r1);
+        BigDecimal simplified2 = BigDecimal.valueOf(r2);  
+        System.out.println("The roots are " + r1 + "," + r2 +"\nAccurate to 2 decimal places: "+simplified.setScale(2,RoundingMode.HALF_EVEN)+ "," +simplified2.setScale(2,RoundingMode.HALF_EVEN));  
+        }   
+        else if (d == 0.0)   
+        {  
+        double r1 = -b / (2.0 * a);
+        BigDecimal simplified = BigDecimal.valueOf(r1); 
+        System.out.println("The root is " + r1 +"\nAccurate to 2 decimal places:" +simplified.setScale(2,RoundingMode.HALF_EVEN));  
+        }   
+        else   
+        {      
+        System.out.println("Roots are not real.");  
+        }
 
     }
 
