@@ -168,8 +168,18 @@ public class maths {
     }
 
     public static void Distance_Formula(Scanner s) throws IOException, InterruptedException {
-        System.out.println("k");
-
+        System.out.println("Enter The Value Of x1");
+        double x1=s.nextDouble();
+        System.out.println("Enter The Value Of y1");
+        double y1=s.nextDouble();
+        System.out.println("Enter The Value Of x2");
+        double x2=s.nextDouble();
+        System.out.println("Enter The Value Of y2");
+        double y2=s.nextDouble();
+        double bruh=Math.pow(y2-y1,2);
+        double bruhh=Math.pow(x2-x1,2);
+        double Distance=Math.sqrt(bruh+bruhh);
+        System.out.println("The Distance from point A to B is:"+" "+Distance+" "+"Units");
     }
 
     public static void Equation_of_a_Line(Scanner s) throws IOException, InterruptedException {
