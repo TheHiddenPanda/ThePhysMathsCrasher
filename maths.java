@@ -152,7 +152,19 @@ public class maths {
     }
 
     public static void Compound_Interest(Scanner s) throws IOException, InterruptedException {
-        System.out.println("b");
+        System.out.println("Enter The Principle");
+        double P=s.nextDouble();
+        System.out.println("Enter The Rate");
+        double R=s.nextDouble();
+        System.out.println("Enter The Time (In Months)");
+        double T=s.nextDouble();
+        double x=(1+R/100);
+        double Amount=P*Math.pow(x,T);
+        double CI=Amount-P;
+        BigDecimal simplified=new BigDecimal(Amount);
+        BigDecimal simplified1=new BigDecimal(CI);
+        System.out.println("The Amount which the user would have to pay at the end of"+" "+T+" "+ "months , is:"+simplified.setScale(2,RoundingMode.HALF_EVEN));
+        System.out.println("The Compound Interest for the same would be:"+" "+simplified1.setScale(2,RoundingMode.HALF_EVEN));
     }
 
     public static void Distance_Formula(Scanner s) throws IOException, InterruptedException {
