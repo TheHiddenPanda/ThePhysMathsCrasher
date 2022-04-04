@@ -6,6 +6,7 @@ public class ThePhysMathsCrasher {
     public static void main(String[] args) throws IOException, InterruptedException {
         Scanner s = new Scanner(System.in);
         helpers.clearScreen();
+        helpers.colour();
         System.out.println(
                 "88888888888888             8888888b. 888                     888b     d888        888   888              .d8888b.                        888                     \n"
                         +

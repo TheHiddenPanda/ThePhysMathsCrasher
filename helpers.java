@@ -9,6 +9,9 @@ public static String getString(char c, int n) {
 public static void clearScreen() throws InterruptedException, IOException{
     new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
 }
+public static void colour() throws InterruptedException, IOException{
+    new ProcessBuilder("cmd", "/c", "color a").inheritIO().start().waitFor();
+}
 
 public static void hypotenuseBigger(double hypotenuse, double perpendicular) throws Exception {
     if(hypotenuse<perpendicular)
