@@ -12,6 +12,9 @@ public static void clearScreen() throws InterruptedException, IOException{
 public static void colour() throws InterruptedException, IOException{
     new ProcessBuilder("cmd", "/c", "color a").inheritIO().start().waitFor();
 }
+public static void coloured(char I) throws InterruptedException, IOException{
+    new ProcessBuilder("cmd", "/c", "color"+" "+I).inheritIO().start().waitFor();
+}
 
 public static void hypotenuseBigger(double hypotenuse, double perpendicular) throws Exception {
     if(hypotenuse<perpendicular)

@@ -7,6 +7,37 @@ public class ThePhysMathsCrasher {
         Scanner s = new Scanner(System.in);
         helpers.clearScreen();
         helpers.colour();
+        System.out.println("This is the Current Terminal Colour");
+        System.out.println("Would you Like to Change the Terminal Colour?(Y/N)");
+                        char x=s.next().charAt(0);
+                        char y=Character.toLowerCase(x);
+                        char colorInputX=' ';
+                           try{
+                            if(y=='y'){
+                            System.out.println("0 = Black       8 = Gray"+
+                            "\n1 = Blue        9 = Light Blue"+
+                            "\n2 = Green       A = Light Green"+
+                            "\n3 = Aqua        B = Light Aqua"+
+                            "\n4 = Red         C = Light Red"+
+                            "\n5 = Purple      D = Light Purple"+
+                            "\n6 = Yellow      E = Light Yellow"+
+                            "\n7 = White       F = Bright White");
+                            colorInputX=s.next().charAt(0);
+                            helpers.coloured(colorInputX);
+                        }
+                          else if(y=='n'){
+                              System.out.println("As you Wish :D ");
+                          }
+                          else{
+                              System.out.println("Invalid Input , Please Try Again");
+                              main(args);
+                          }
+                        }
+                        catch(Exception ex){
+                            System.out.println(ex);
+                            main(args);
+                        }
+                          helpers.clearScreen();
         System.out.println(
                 "88888888888888             8888888b. 888                     888b     d888        888   888              .d8888b.                        888                     \n"
                         +
@@ -31,7 +62,6 @@ public class ThePhysMathsCrasher {
                         "                                              \"Y88P\"                                      ");
 
         System.out.println(helpers.getString('=', 157));
-
         System.out.println("Choose Your Stream:");
         System.out.println("[01] Mathematics");
         System.out.println("[02]-Physics");
@@ -193,5 +223,4 @@ public class ThePhysMathsCrasher {
             physics(s, true);
         }
     }
-
 }

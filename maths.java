@@ -164,7 +164,7 @@ public class maths {
         BigDecimal simplified=new BigDecimal(Amount);
         BigDecimal simplified1=new BigDecimal(CI);
         System.out.println("The Amount which the user would have to pay at the end of"+" "+T+" "+ "months , is:"+simplified.setScale(2,RoundingMode.HALF_EVEN));
-        System.out.println("The Compound Interest for the same would be:"+" "+simplified1.setScale(2,RoundingMode.HALF_EVEN));
+        System.out.println("The Compound Interest for the same would be:"+"  "+simplified1.setScale(2,RoundingMode.HALF_EVEN));
     }
 
     public static void Distance_Formula(Scanner s) throws IOException, InterruptedException {
@@ -183,8 +183,86 @@ public class maths {
     }
 
     public static void Equation_of_a_Line(Scanner s) throws IOException, InterruptedException {
-        System.out.println("p");
-
+        System.out.println("[1]Calculate Slope/Inclination");
+        System.out.println("[2]Calculate Equation of a line");
+        int choice=s.nextInt();
+        try{
+            if(choice==1){
+                System.out.println("[1]Calculate Slope");
+                System.out.println("[2]Calculate Inclination");
+                int choise=s.nextInt();
+                try{
+                    if(choise==1){
+                    System.out.println("[1]Slope From Angle");
+                    System.out.println("[2]Slope From Co-ordinates");
+                    int x=s.nextInt();
+                    try {
+                     if(x==1){
+                      System.out.println("Enter The Angle theta");
+                      double theta=s.nextDouble();
+                      double Slope=Math.tan(theta);
+                      System.out.println("The Slope Of The Angle"+" "+theta+" "+"is:"+" "+Slope);
+                }
+                else if(x==2){
+                    System.out.println("Enter The Value Of x1:");
+                    int x1=s.nextInt();
+                    System.out.println("Enter The Value of y1:");
+                    int y1=s.nextInt();
+                    System.out.println("Enter The Value of x2:");
+                    int x2=s.nextInt();
+                    System.out.println("Enter The Value of y2:");
+                    int y2=s.nextInt();
+                    double slope=(y2-y1)/(x2-x1);
+                    System.out.println("Slope Of The Following Line:"+" "+slope);
+                }
+                else{
+                    Equation_of_a_Line(s);
+                }
+            }
+            catch(Exception e){
+                s.nextLine();
+                System.out.println(e);
+                Equation_of_a_Line(s);
+            }
+            }
+                else if(choise==2){
+                    System.out.println("Enter the Slope");
+                    double sl=s.nextDouble();
+                    double slpe=sl*RADIAN_IN_DEGREES;
+                    System.out.println("The Inclination Will Be:"+" "+slpe);
+                }
+                else{
+                    Equation_of_a_Line(s);
+                }
+            }
+            catch(Exception ex){
+                s.nextLine();
+                System.out.println(ex);
+                Equation_of_a_Line(s);
+            }
+            }
+            else if(choice==2){
+                System.out.println("Enter The Value Of x1:");
+                    int x1=s.nextInt();
+                    System.out.println("Enter The Value of y1:");
+                    int y1=s.nextInt();
+                    System.out.println("Enter The Value of x2:");
+                    int x2=s.nextInt();
+                    System.out.println("Enter The Value of y2:");
+                    int y2=s.nextInt();
+                    CreateLineEquation.Coordinate c1=new CreateLineEquation.Coordinate(x1, y1);
+                    CreateLineEquation.Coordinate c2=new CreateLineEquation.Coordinate(x2, y2);
+                    CreateLineEquation.createEquation(c1, c2);
+            }
+            else{
+                Equation_of_a_Line(s);
+            }
+        }
+        catch(Exception e){
+            s.nextLine();
+            System.out.println(e);
+            Equation_of_a_Line(s);
+        }
     }
 
     public static void Linear_Equations(Scanner s) throws IOException, InterruptedException {
@@ -381,7 +459,7 @@ public class maths {
 
         i = 0;
         Arrays.sort(methodNames);
-
+      
         for (String name : methodNames) {
             if (name.equals("main"))
                 continue;
