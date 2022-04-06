@@ -183,15 +183,11 @@ public class maths {
     }
 
     public static void Equation_of_a_Line(Scanner s) throws IOException, InterruptedException {
-        System.out.println("[1]Check If the point lies on the equation or not");
-        System.out.println("[2]Calculate Slope/Inclination");
-        System.out.println("[3]Calculate Equation of a line");
+        System.out.println("[1]Calculate Slope/Inclination");
+        System.out.println("[2]Calculate Equation of a line");
         int choice=s.nextInt();
         try{
             if(choice==1){
-                System.out.println("Please Enter The Equation");
-            }
-            else if(choice==2){
                 System.out.println("[1]Calculate Slope");
                 System.out.println("[2]Calculate Inclination");
                 int choise=s.nextInt();
@@ -245,7 +241,7 @@ public class maths {
                 Equation_of_a_Line(s);
             }
             }
-            else if(choice==3){
+            else if(choice==2){
                 System.out.println("Enter The Value Of x1:");
                     int x1=s.nextInt();
                     System.out.println("Enter The Value of y1:");
