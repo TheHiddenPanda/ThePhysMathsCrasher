@@ -459,6 +459,7 @@ public class maths {
 
         i = 0;
         Arrays.sort(methodNames);
+      
         for (String name : methodNames) {
             if (name.equals("main"))
                 continue;
