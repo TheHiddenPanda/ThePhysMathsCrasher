@@ -6,17 +6,10 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Scanner;
 
-<<<<<<< HEAD
-import javax.swing.text.Caret;
-
-public class maths {
-
-=======
 public class maths {
 
     static final double RADIAN_IN_DEGREES = 180 / Math.PI;
 
->>>>>>> main
     public static void Area__Volume__Surface_Area_and_Perimeter(Scanner s) throws IOException, InterruptedException {
         System.out.println("[1] Area of Square");
         System.out.println("[2] Area of Rectangle");
@@ -29,97 +22,6 @@ public class maths {
         System.out.println("[9] Area of Parallelogram");
         System.out.println("[10] Area of Trapezium");
         System.out.println("[11] Area of Ellipse");
-<<<<<<< HEAD
-        int m=s.nextInt();
-        if(m==1){
-            System.out.println("Enter The Measure Of The Side");
-            double sqside=s.nextDouble();
-            double sqarea=Math.pow(sqside,2.0);
-            System.out.println("The Measure Of Area:"+sqarea);
-        }
-        else if(m==2){
-            System.out.println("Enter The Measure Of The Length");
-            double recL=s.nextDouble();
-            System.out.println("Enter The Measure Of The Breadth/Width");
-            double recB=s.nextDouble();
-            double recArea=recL*recB;
-            System.out.println("The Measure Of The Area:"+recArea);
-        }
-        else if(m==3){
-            System.out.println("Enter The Radius");
-            double cRad=s.nextDouble();
-            double pi=3.14;
-            double cArea=pi*cRad*cRad;
-            System.out.println("The Measure Of Area:"+cArea);
-        }
-        else if(m==4){
-            System.out.println("Enter The Measure Of The Side");
-            double eqTS=s.nextDouble();
-            double eqAr=(Math.sqrt(3.0))/4*Math.pow(eqTS,2.0);
-            System.out.println("The Measure Of Area:"+eqAr);
-        }
-        else if(m==5){
-            System.out.println("Enter The Measure Of Equal Side");
-            double eqS=s.nextDouble();
-            System.out.println("Enter The Measure Of Base");
-            double tb=s.nextDouble();
-            double iscAr=1/2*tb*(Math.sqrt(Math.pow(eqS,2.0))-Math.pow(tb,2.0)/4);
-            System.out.println("The Measure Of Area:"+iscAr);
-        }
-        else if(m==6){
-            System.out.println("Enter The Measure Of 1st Side:");
-            double a=s.nextDouble();
-            System.out.println("Enter The Measure Of 2nd Side");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of 3rd Side");
-            double c=s.nextDouble();
-            double sp=(a+b+c)/2;
-            double scAr=Math.sqrt(sp*(sp-a)*sp*(sp-b)*sp*(sp-c));
-            System.out.println("The Measure Of Area:"+scAr);
-        }
-        else if(m==7){
-            System.out.println("Enter The Measure Of Base:");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of Height");
-            double h=s.nextDouble();
-            double arrrea=1/2*b*h;
-            System.out.println("The Measure Of Area:"+arrrea);
-        }
-        else if(m==8){
-            System.out.println("Enter The Measure Of 1st Diagonal");
-            double d1=s.nextDouble();
-            System.out.println("Enter The Measure Of 2nd Diagonal");
-            double d2=s.nextDouble();
-            double area=(d1*d2)/2;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else if(m==9){
-            System.out.println("Enter The Measure Of Base:");
-            double b=s.nextDouble();
-            System.out.println("Enter The Measure Of Height:");
-            double h=s.nextDouble();
-            double area=b*h;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else if(m==10){
-            System.out.println("Enter 1st Side");
-            double a=s.nextDouble();
-            System.out.println("Enter 2nd Side");
-            double b=s.nextDouble();
-            System.out.println("Enter The Height");
-            double h=s.nextDouble();
-            double area=1/2*(a+b)*h;
-            System.out.println("The Measure Of Area:"+area);
-        }
-        else{
-            System.out.println("Enter The Distance Of x-axis");
-            double x=s.nextDouble();
-            System.out.println("Enter The Distance Of y-axis");
-            double y=s.nextDouble();
-            double pi=3.14;
-            double area=pi*x*y;
-            System.out.println("The Measure Of Area:"+area);
-=======
         BigDecimal simplified;
         double b, h, area;
         try {
@@ -241,7 +143,6 @@ public class maths {
             s.nextLine();
             System.out.println(e);
             Area__Volume__Surface_Area_and_Perimeter(s);
->>>>>>> main
         }
     }
 
@@ -251,19 +152,6 @@ public class maths {
     }
 
     public static void Compound_Interest(Scanner s) throws IOException, InterruptedException {
-<<<<<<< HEAD
-        System.out.println("b");
-    }
-
-    public static void Distance_Formula(Scanner s) throws IOException, InterruptedException {
-        System.out.println("k");
-
-    }
-
-    public static void Equation_of_a_Line(Scanner s) throws IOException, InterruptedException {
-        System.out.println("p");
-
-=======
         System.out.println("Enter The Principle");
         double P=s.nextDouble();
         System.out.println("Enter The Rate");
@@ -379,7 +267,6 @@ public class maths {
             System.out.println(e);
             Equation_of_a_Line(s);
         }
->>>>>>> main
     }
 
     public static void Linear_Equations(Scanner s) throws IOException, InterruptedException {
@@ -415,16 +302,6 @@ public class maths {
                 System.out.println("Please enter the second side");
                 double side2 = s.nextDouble();
                 double hypotenuse = Math.sqrt(Math.pow(side1, 2) + Math.pow(side2, 2));
-<<<<<<< HEAD
-                BigDecimal simplified = new BigDecimal(hypotenuse);
-                System.out.println("The Hypotenuse is: " + hypotenuse + "\nAccurate to 2 decimal places: "
-                        + simplified.setScale(2, RoundingMode.HALF_EVEN));
-            } else if (option == 2) {
-
-            } else {
-                Pythagoras_Theoram(s);
-            }
-=======
                 BigDecimal simplified = BigDecimal.valueOf(hypotenuse);
                 System.out.println("The Hypotenuse is: " + hypotenuse + "\nAccurate to 2 decimal places: "
                         + simplified.setScale(2, RoundingMode.HALF_EVEN));
@@ -441,7 +318,6 @@ public class maths {
             } else
                 Pythagoras_Theoram(s);
 
->>>>>>> main
         } catch (Exception e) {
             s.nextLine();
             System.out.println(e);
@@ -450,9 +326,6 @@ public class maths {
     }
 
     public static void Quadratic_Equations(Scanner s) throws IOException, InterruptedException {
-<<<<<<< HEAD
-        System.out.println("r");
-=======
         System.out.print("Enter the value of a: ");  
         double a = s.nextDouble();  
         System.out.print("Enter the value of b: ");  
@@ -478,7 +351,6 @@ public class maths {
         {      
         System.out.println("Roots are not real.");  
         }
->>>>>>> main
 
     }
 
@@ -497,10 +369,6 @@ public class maths {
     }
 
     public static void Trignometrical_Ratios(Scanner s) throws IOException, InterruptedException {
-<<<<<<< HEAD
-        System.out.println("j");
-
-=======
         String[] types = { "Sine", "Cosine", "Tangent", "Cotangent", "Secant", "Cosecant" };
         for (int i = 0; i < types.length; i++) {
             System.out.println("[" + (i + 1) + "]" + types[i]);
@@ -573,7 +441,6 @@ public class maths {
             System.out.println(e);
             Trignometrical_Ratios(s);
         }
->>>>>>> main
     }
 
     public static void Section_and_Mid_Point_Formula(Scanner s) throws IOException, InterruptedException {
@@ -596,11 +463,6 @@ public class maths {
 
         i = 0;
         Arrays.sort(methodNames);
-<<<<<<< HEAD
-        
-=======
-
->>>>>>> main
         for (String name : methodNames) {
             if (name.equals("main"))
                 continue;
@@ -621,11 +483,7 @@ public class maths {
                 helpers.clearScreen();
                 ASCIIArtGenerator artGen = new ASCIIArtGenerator();
                 artGen.printTextArt(formatMethodNames[n].toUpperCase(), 14,
-<<<<<<< HEAD
-                        ASCIIArtGenerator.ASCIIArtFont.ART_FONT_SERIF, '8');
-=======
                         "Serif", '8');
->>>>>>> main
 
                 m.invoke(obj, s);
             }
